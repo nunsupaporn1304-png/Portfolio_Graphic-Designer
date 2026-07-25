@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nun Somnawat — Graphic Designer &amp; Architect Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700;800&family=Prompt:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --cream:#FFF6E8;
+  --ink:#221E19;
+  --coral:#FF5C5C;
+  --pink:#FF3E88;
+  --yellow:#FFC53D;
+  --blue:#3E8EF7;
+  --teal:#0FC2A0;
+  --purple:#8C5CF5;
+
+  --bg-about:#FFF3D2;
+  --bg-skills:#E4F1FF;
+  --bg-exp:#FFE3EE;
+  --bg-edu:#DFFBF3;
+  --bg-index:#FFF6E8;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Prompt', sans-serif;
+  font-weight:400;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{ background:var(--coral); color:#fff; }
+a{ color:inherit; text-decoration:none; }
+img{ display:block; max-width:100%; }
+.disp{ font-family:'Mali', sans-serif; font-weight:800; }
+.mono{ font-family:'Space Mono', monospace; }
+
+/* ---------------- NAV ---------------- */
+.navbar{
+  position:sticky; top:0; z-index:100;
+  background:rgba(255,246,232,.88); backdrop-filter:blur(6px);
+  border-bottom:3px solid var(--ink);
+  display:flex; align-items:center; gap:10px;
+  padding:12px 24px;
+}
+.navbar .logo{
+  width:42px; height:42px; border-radius:50%; background:var(--coral);
+  border:3px solid var(--ink); display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:800; font-family:'Mali'; transform:rotate(-8deg); flex:none;
+  font-size:15px;
+}
+.nav-scroll{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px; }
+.nav-scroll::-webkit-scrollbar{ display:none; }
+.nav-pill{
+  white-space:nowrap; font-size:13px; font-weight:600; padding:8px 16px; border-radius:99px;
+  border:2px solid var(--ink); background:#fff; transition:transform .15s ease, background .15s ease;
+}
+.nav-pill:hover{ transform:translateY(-2px) rotate(-1deg); }
+.nav-pill.active{ background:var(--ink); color:var(--cream); }
+
+/* ---------------- SHARED SECTION UTILS ---------------- */
+.section{ position:relative; padding:90px 24px 70px 24px; }
+.wrap{ max-width:1100px; margin:0 auto; }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-family:'Space Mono'; font-size:12px;
+  letter-spacing:.08em; text-transform:uppercase; background:#fff; border:2px solid var(--ink);
+  padding:6px 14px; border-radius:99px; margin-bottom:18px; transform:rotate(-1deg);
+}
+.h2{ font-size:clamp(34px,5vw,58px); line-height:1.05; margin-bottom:18px; }
+
+.torn{ height:30px; width:100%; margin-top:-1px; position:relative; z-index:2;
+  clip-path:polygon(0% 100%,0% 25%,4% 100%,8% 25%,12% 100%,16% 25%,20% 100%,24% 25%,28% 100%,32% 25%,36% 100%,40% 25%,44% 100%,48% 25%,52% 100%,56% 25%,60% 100%,64% 25%,68% 100%,72% 25%,76% 100%,80% 25%,84% 100%,88% 25%,92% 100%,96% 25%,100% 100%);
+}
+
+/* sticky-note */
+.sticky{
+  background:#fff; border:2.5px solid var(--ink); border-radius:6px; padding:16px 18px;
+  box-shadow:5px 5px 0 var(--ink);
+}
+.pill{
+  display:inline-block; font-size:12.5px; font-weight:600; padding:6px 14px; border-radius:99px;
+  border:2px solid var(--ink); background:#fff; margin:0 6px 8px 0;
+}
+
+/* polaroid */
+.polaroid{
+  background:#fff; border:2px solid var(--ink); border-radius:4px; padding:10px 10px 40px 10px;
+  box-shadow:6px 6px 0 rgba(34,30,25,.18); position:relative;
+}
+.polaroid img{ width:100%; border-radius:2px; }
+.polaroid .cap{
+  position:absolute; bottom:10px; left:12px; right:12px; font-family:'Space Mono'; font-size:10.5px;
+  text-transform:uppercase; letter-spacing:.04em; color:var(--ink); opacity:.75;
+}
+.polaroid .tape{
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-3deg);
+  width:70px; height:26px; background:rgba(255,197,61,.75); border:1px solid rgba(34,30,25,.25);
+}
+.tilt-1{ transform:rotate(-3deg); } .tilt-2{ transform:rotate(2.5deg); }
+.tilt-3{ transform:rotate(-1.5deg); } .tilt-4{ transform:rotate(3deg); }
+.g-item{ cursor:zoom-in; transition:transform .2s ease; }
+.g-item:hover{ transform:scale(1.04) rotate(0deg) !important; z-index:5; }
+
+/* stamp badge */
+.stamp{
+  width:64px; height:64px; border-radius:50%; border:3px dashed var(--ink);
+  display:flex; align-items:center; justify-content:center; font-family:'Mali'; font-weight:800;
+  font-size:22px; background:#fff; flex:none;
+}
+
+/* ---------------- HERO ---------------- */
+#hero{ padding-top:56px; overflow:hidden; }
+.hero-grid{ display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center; }
+.hero-title{ font-size:clamp(46px,7.2vw,88px); line-height:1.02; margin-bottom:20px; }
+.hero-title .hl{ color:var(--coral); }
+.hero-sub{ font-size:17px; max-width:480px; margin-bottom:26px; }
+.hero-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:34px; }
+.hero-tags span{
+  font-size:13px; font-weight:600; padding:8px 16px; border-radius:99px; border:2px solid var(--ink);
+}
+.hero-tags span:nth-child(1){ background:var(--yellow); }
+.hero-tags span:nth-child(2){ background:var(--teal); color:#fff; }
+.hero-tags span:nth-child(3){ background:var(--purple); color:#fff; }
+.hero-contact{ display:flex; flex-wrap:wrap; gap:12px; }
+.hero-contact a{
+  font-size:13.5px; font-weight:600; padding:10px 18px; border-radius:99px; border:2.5px solid var(--ink);
+  background:#fff; box-shadow:4px 4px 0 var(--ink); transition:transform .15s ease, box-shadow .15s ease;
+}
+.hero-contact a:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+.hero-photo-wrap{ position:relative; display:flex; justify-content:center; }
+.hero-photo-wrap .blob{
+  position:absolute; inset:-30px; background:var(--yellow); z-index:0;
+  border-radius:62% 38% 55% 45% / 45% 55% 45% 55%; transform:rotate(-6deg);
+}
+.hero-photo-wrap .polaroid{ position:relative; z-index:1; width:260px; }
+
+/* ---------------- MARQUEE ---------------- */
+.marquee{
+  background:var(--ink); color:var(--cream); overflow:hidden; white-space:nowrap;
+  border-top:3px solid var(--ink); border-bottom:3px solid var(--ink); padding:16px 0;
+}
+.marquee-track{ display:inline-block; animation:scrollmq 26s linear infinite; }
+.marquee-track span{ font-family:'Mali'; font-weight:700; font-size:19px; margin:0 22px; }
+.marquee-track span.accent{ color:var(--yellow); }
+@keyframes scrollmq{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* ---------------- ABOUT ---------------- */
+#about{ background:var(--bg-about); }
+.about-grid{ display:grid; grid-template-columns:260px 1fr; gap:52px; align-items:start; }
+.about-grid .polaroid{ width:100%; }
+.fact-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:26px; max-width:560px; }
+.fact-grid .sticky{ font-size:13.5px; }
+.fact-grid .sticky b{ display:block; font-family:'Mali'; font-size:13px; margin-bottom:4px; }
+.fact-grid .sticky:nth-child(1){ background:#FFE8B0; }
+.fact-grid .sticky:nth-child(2){ background:#C9F2E6; }
+.fact-grid .sticky:nth-child(3){ background:#FFD3E0; }
+.fact-grid .sticky:nth-child(4){ background:#D9E6FF; }
+
+/* ---------------- SKILLS ---------------- */
+#skills{ background:var(--bg-skills); }
+.skills-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:22px; }
+.skill-card{
+  background:#fff; border:2.5px solid var(--ink); border-radius:16px; padding:26px 12px 18px 12px;
+  text-align:center; box-shadow:5px 5px 0 var(--ink); transition:transform .15s ease;
+}
+.skill-card:hover{ transform:translateY(-6px) rotate(-2deg); }
+.skill-card img{ height:46px; width:auto; margin:0 auto 14px auto; }
+.skill-card .name{ font-weight:600; font-size:13px; }
+
+/* ---------------- TIMELINE ---------------- */
+.tl{ display:flex; flex-direction:column; gap:26px; }
+.tl-card{ display:grid; grid-template-columns:64px 1fr; gap:22px; }
+.tl-card .stamp{ background:#fff; }
+.tl-body{ background:#fff; border:2.5px solid var(--ink); border-radius:14px; padding:20px 22px; box-shadow:5px 5px 0 var(--ink); }
+.tl-body .years{ font-family:'Space Mono'; font-size:12px; opacity:.7; margin-bottom:4px; }
+.tl-body h3{ font-family:'Mali'; font-size:21px; margin-bottom:10px; }
+.tl-body ul{ list-style:none; }
+.tl-body li{ font-size:14px; position:relative; padding-left:18px; margin-bottom:5px; }
+.tl-body li::before{ content:"✦"; position:absolute; left:0; color:var(--coral); font-size:11px; top:3px;}
+#experience{ background:var(--bg-exp); }
+#education{ background:var(--bg-edu); }
+
+/* ---------------- INDEX OF WORKS ---------------- */
+#works-index{ background:var(--bg-index); }
+.works-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+.work-card{
+  background:#fff; border:2.5px solid var(--ink); border-radius:16px; padding:20px;
+  box-shadow:6px 6px 0 var(--accent, var(--ink)); display:flex; gap:16px; align-items:flex-start;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.work-card:hover{ transform:translate(-3px,-3px) rotate(-1deg); box-shadow:9px 9px 0 var(--accent, var(--ink)); }
+.work-card .num{
+  width:46px; height:46px; border-radius:50%; background:var(--accent, var(--coral)); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-family:'Mali'; font-weight:800; font-size:17px;
+  flex:none; border:2px solid var(--ink);
+}
+.work-card .t{ font-family:'Mali'; font-weight:700; font-size:18px; margin-bottom:4px; }
+.work-card .s{ font-size:12.5px; opacity:.7; }
+.work-card .arrow{ margin-left:auto; font-size:18px; }
+
+/* ---------------- PROJECT SECTIONS ---------------- */
+.project .p-head{ display:flex; align-items:flex-start; gap:18px; margin-bottom:10px; flex-wrap:wrap; }
+.project .p-sub{ font-family:'Space Mono'; font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; opacity:.7; margin-bottom:20px; }
+.project .p-meta{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+.project .p-meta .pill{ background:#fff; }
+.project .p-scope{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; }
+.project .p-scope .pill{ font-family:'Space Mono'; font-size:11.5px; text-transform:uppercase; }
+
+.gallery{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:34px 26px; align-items:start; }
+.gallery.g2{ grid-template-columns:repeat(2,1fr); }
+.gallery .polaroid{ width:100%; }
+
+.proj-color-1{ background:#FFEADD; } /* coral tint */
+.proj-color-2{ background:#E6F0FF; } /* blue tint */
+.proj-color-3{ background:#FFF3D2; } /* yellow tint */
+.proj-color-4{ background:#E1FBF3; } /* teal tint */
+.proj-color-5{ background:#F2E9FF; } /* purple tint */
+.proj-color-6{ background:#FFE3EE; } /* pink tint */
+.proj-color-7{ background:#FFEADD; }
+.proj-color-8{ background:#E6F0FF; }
+
+/* ---------------- CONTACT ---------------- */
+#contact{
+  background:var(--ink); color:var(--cream); text-align:center;
+}
+#contact .h2{ color:#fff; }
+#contact .h2 .hl{ color:var(--yellow); }
+.contact-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin:30px 0 46px 0; }
+.contact-links a{
+  font-weight:700; padding:14px 26px; border-radius:99px; border:2.5px solid var(--cream);
+  font-size:15px; transition:transform .15s ease, background .15s ease;
+}
+.contact-links a:hover{ background:var(--coral); border-color:var(--coral); transform:translateY(-3px); }
+.contact-foot{ font-family:'Space Mono'; font-size:11.5px; opacity:.6; border-top:1px solid #444; padding-top:22px; }
+
+/* ---------------- LIGHTBOX ---------------- */
+.lightbox{
+  position:fixed; inset:0; background:rgba(20,18,15,.92); z-index:300; display:none;
+  align-items:center; justify-content:center; padding:5vh 5vw; cursor:zoom-out;
+}
+.lightbox.open{ display:flex; }
+.lightbox img{ max-width:100%; max-height:86vh; border:4px solid #fff; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+.lightbox .lb-close{
+  position:absolute; top:22px; right:28px; color:#fff; font-family:'Space Mono'; font-size:13px;
+  border:2px solid #fff; padding:6px 14px; border-radius:99px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width:860px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .hero-photo-wrap{ order:-1; margin-bottom:10px; }
+  .about-grid{ grid-template-columns:1fr; }
+  .about-grid .polaroid{ max-width:240px; margin:0 auto; }
+  .skills-grid{ grid-template-columns:repeat(2,1fr); }
+  .works-grid{ grid-template-columns:1fr; }
+  .fact-grid{ grid-template-columns:1fr; }
+  .gallery.g2{ grid-template-columns:1fr; }
+  .tl-card{ grid-template-columns:48px 1fr; }
+  .section{ padding:64px 18px 50px 18px; }
+}
+
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo mono">SS</div>
+  <div class="nav-scroll" id="navScroll">
+    <a class="nav-pill" href="#hero">หน้าแรก</a>
+    <a class="nav-pill" href="#about">เกี่ยวกับ</a>
+    <a class="nav-pill" href="#skills">สกิล</a>
+    <a class="nav-pill" href="#experience">ประสบการณ์</a>
+    <a class="nav-pill" href="#education">การศึกษา</a>
+    <a class="nav-pill" href="#works-index">ผลงาน</a>
+    <a class="nav-pill" href="#contact">ติดต่อ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="section" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">✦ Supaporn "Nun" Somnawat</div>
+      <h1 class="hero-title disp">สวัสดี<br>ฉันคือ <span class="hl">นุ่น</span> 👋</h1>
+      <p class="hero-sub">Graphic Designer &amp; Architect — ชอบเล่าเรื่องผ่านภาพ ไม่ว่าจะเป็นงานออกแบบสื่อสิ่งพิมพ์ นิทรรศการ หรืองาน 3D Rendering สถาปัตยกรรม สนุกกับทุกโปรเจกต์ที่ได้ลงมือทำ</p>
+      <div class="hero-tags">
+        <span>🎨 Graphic Design</span>
+        <span>🏗️ Architecture</span>
+        <span>✨ 3D Rendering</span>
+      </div>
+      <div class="hero-contact mono">
+        <a href="tel:0659345442">📞 065-934-5442</a>
+        <a href="mailto:nunsupaporn1304@gmail.com">✉️ nunsupaporn1304@gmail.com</a>
+        <a href="#">💬 LINE — nuns1995</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="blob"></div>
+      <div class="polaroid tilt-1">
+        <div class="tape"></div>
+        <img src="assets/misc/profile.jpg" alt="Supaporn Somnawat">
+        <div class="cap">nun ✦ designer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>PHOTOSHOP</span><span class="accent">✦</span><span>ILLUSTRATOR</span><span class="accent">✦</span>
+    <span>SKETCHUP</span><span class="accent">✦</span><span>ENSCAPE</span><span class="accent">✦</span>
+    <span>AUTOCAD</span><span class="accent">✦</span><span>3D RENDERING</span><span class="accent">✦</span>
+    <span>EXHIBITION DESIGN</span><span class="accent">✦</span><span>POSTER DESIGN</span><span class="accent">✦</span>
+    <span>PHOTOSHOP</span><span class="accent">✦</span><span>ILLUSTRATOR</span><span class="accent">✦</span>
+    <span>SKETCHUP</span><span class="accent">✦</span><span>ENSCAPE</span><span class="accent">✦</span>
+    <span>AUTOCAD</span><span class="accent">✦</span><span>3D RENDERING</span><span class="accent">✦</span>
+    <span>EXHIBITION DESIGN</span><span class="accent">✦</span><span>POSTER DESIGN</span><span class="accent">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="polaroid tilt-2">
+      <div class="tape"></div>
+      <img src="assets/misc/profile.jpg" alt="Supaporn Somnawat">
+      <div class="cap">about me</div>
+    </div>
+    <div>
+      <div class="eyebrow">introducing</div>
+      <h2 class="h2 disp">About Me</h2>
+      <p style="max-width:520px; font-size:15px;">
+        สถาปนิกและนักออกแบบกราฟิก ทำงานตั้งแต่งานออกแบบสถาปัตยกรรม เขียนแบบ 3D Rendering
+        ไปจนถึงงานออกแบบสื่อสิ่งพิมพ์และนิทรรศการ ชอบงานที่ได้ใช้ทั้งความคิดสร้างสรรค์และความละเอียดรอบคอบไปพร้อมกัน
+      </p>
+      <div class="fact-grid mono">
+        <div class="sticky"><b>Name</b>Supaporn Somnawat (Nun)</div>
+        <div class="sticky"><b>Born</b>April 13, 1995 — Age 31</div>
+        <div class="sticky"><b>Address</b>Bueng Bon, Nong Suea, Pathum Thani</div>
+        <div class="sticky"><b>Contact</b>065-934-5442</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="eyebrow">personal</div>
+    <h2 class="h2 disp">Skills 🛠️</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><img src="assets/misc/skill-photoshop.png" alt="Photoshop"><div class="name">Photoshop</div></div>
+      <div class="skill-card"><img src="assets/misc/skill-sketchup.png" alt="Sketchup"><div class="name">Sketchup</div></div>
+      <div class="skill-card"><img src="assets/misc/skill-enscape.png" alt="Enscape"><div class="name">Enscape</div></div>
+      <div class="skill-card"><img src="assets/misc/skill-autocad.png" alt="Autocad"><div class="name">Autocad</div></div>
+      <div class="skill-card"><img src="assets/misc/skill-illustrator.png" alt="Illustrator"><div class="name">Illustrator</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="eyebrow">2021 — present</div>
+    <h2 class="h2 disp">Experience 💼</h2>
+    <div class="tl">
+      <div class="tl-card">
+        <div class="stamp">1</div>
+        <div class="tl-body">
+          <div class="years">2023 — Present</div>
+          <h3>Tiptop Engineering</h3>
+          <ul>
+            <li>ออกแบบอาคารสถาปัตยกรรมและวางผังพื้น</li>
+            <li>ควบคุมงานก่อสร้างหน้างานเพื่อคุณภาพและความถูกต้อง</li>
+            <li>จัดทำเอกสารประมาณราคาและราคากลาง</li>
+            <li>วางแผนงานโครงการและประสานงานกับผู้รับเหมา</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-card">
+        <div class="stamp">2</div>
+        <div class="tl-body">
+          <div class="years">2021 — 2022</div>
+          <h3>NSM Thailand</h3>
+          <ul>
+            <li>ออกแบบนิทรรศการ โปสเตอร์ แผ่นพับ และสื่อโฆษณาออนไลน์</li>
+            <li>สร้างสรรค์งานภาพเพื่อสนับสนุนการสื่อสารด้านวิทยาศาสตร์</li>
+            <li>ควบคุมความสม่ำเสมอของงานออกแบบทั้งสื่อสิ่งพิมพ์และดิจิทัล</li>
+            <li>ทำงานร่วมกับทีมภายในเพื่อพัฒนาแนวคิดงานนิทรรศการ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="eyebrow">2008 — 2019</div>
+    <h2 class="h2 disp">Education 🎓</h2>
+    <div class="tl">
+      <div class="tl-card">
+        <div class="stamp">1</div>
+        <div class="tl-body">
+          <div class="years">2014 — 2019</div>
+          <h3>Bachelor of Architecture</h3>
+          <ul><li>Rajamangala University of Technology Thanyaburi</li></ul>
+        </div>
+      </div>
+      <div class="tl-card">
+        <div class="stamp">2</div>
+        <div class="tl-body">
+          <div class="years">2008 — 2014</div>
+          <h3>High School Graduate</h3>
+          <ul><li>Thanyarat School</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDEX OF WORKS -->
+<section class="section" id="works-index">
+  <div class="wrap">
+    <div class="eyebrow">01 — 08</div>
+    <h2 class="h2 disp">ผลงานทั้งหมด 🎉</h2>
+    <div class="works-grid">
+      <a class="work-card" style="--accent:var(--coral)" href="#proj-01"><div class="num">01</div><div><div class="t">3D Rendering</div><div class="s">โรงงานผลิตมะม่วงชาววัง — 2568</div></div><div class="arrow">↓</div></a>
+      <a class="work-card" style="--accent:var(--blue)" href="#proj-02"><div class="num">02</div><div><div class="t">ร้านขายวัสดุก่อสร้าง</div><div class="s">โครงการ มหาชนะชัย — 2567</div></div><div class="arrow">↓</div></a>
+      <a class="work-card" style="--accent:var(--yellow)" href="#proj-03"><div class="num">03</div><div><div class="t">โชว์รูมรถยนต์ไฟฟ้า</div><div class="s">โครงการ Jaecoo / Neta — 2567</div></div><div class="arrow">↓</div></a>
+      <a class="work-card" style="--accent:var(--teal)" href="#proj-04"><div class="num">04</div><div><div class="t">อาคารคลังบรรจุภัณฑ์</div><div class="s">โครงการ Rx Manufacturing — 2566</div></div><div class="arrow">↓</div></a>
+      <a class="work-card" style="--accent:var(--purple)" href="#proj-05"><div class="num">05</div><div><div class="t">ศาลาพักผ่อน</div><div class="s">โครงการ บ้านไร่ชัยพัช — 2566</div></div><div class="arrow">↓</div></a>
+      <a class="work-card" style="--accent:var(--pink)" href="#proj-06"><div class="num">06</div><div><div class="t">รีโนเวทบ้านพักอาศัย</div><div class="s">โครงการ บ้านคลอง 13 — 2566</div></div><div class="arrow">↓</div></a>
+      <a class="work-card" style="--accent:var(--coral)" href="#proj-07"><div class="num">07</div><div><div class="t">บ้านพักอาศัย</div><div class="s">โครงการ Villa เขาใหญ่ — 2566</div></div><div class="arrow">↓</div></a>
+      <a class="work-card" style="--accent:var(--blue)" href="#proj-08"><div class="num">08</div><div><div class="t">Booth &amp; Graphic Design</div><div class="s">งานนิทรรศการและโปสเตอร์</div></div><div class="arrow">↓</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 01 -->
+<section class="section project proj-color-1" id="proj-01">
+  <div class="wrap">
+    <div class="p-head"><div class="stamp" style="background:var(--coral); color:#fff;">01</div><div><h2 class="h2 disp" style="margin-bottom:4px;">โรงงานผลิตมะม่วงชาววัง</h2></div></div>
+    <div class="p-sub">3D Rendering — 2025 · Factory &amp; Warehouse</div>
+    <div class="p-meta">
+      <span class="pill">📍 จ.สุพรรณบุรี</span>
+      <span class="pill">📅 2025 / 2024</span>
+      <span class="pill">🏭 Factory + Warehouse</span>
+    </div>
+    <div class="p-scope">
+      <span class="pill">ขึ้นแบบโครงสร้าง/สถาปัตยกรรม</span>
+      <span class="pill">เลือกวัสดุออกแบบ</span>
+      <span class="pill">เขียนแบบขออนุญาตก่อสร้าง</span>
+      <span class="pill">3D Rendering</span>
+      <span class="pill">พรีเซนต์ลูกค้า</span>
+    </div>
+    <div class="gallery">
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj1-hero.jpg" alt="Exterior render"><div class="cap">Fig.01 — Exterior Rendering</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj1-warehouse.jpg" alt="Warehouse"><div class="cap">Fig.02 — Warehouse, Suphanburi</div></div>
+      <div class="g-item polaroid tilt-3"><img src="assets/projects/proj1-construction.jpg" alt="Construction"><div class="cap">Fig.03 — Design / Construction</div></div>
+      <div class="g-item polaroid tilt-4"><img src="assets/projects/proj1-floorplan.jpg" alt="Floor plan"><div class="cap">Fig.04 — Floor Plan</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj1-elevationA.jpg" alt="Elevation A"><div class="cap">Fig.05 — Elevation A</div></div>
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj1-elevationB.jpg" alt="Elevation B"><div class="cap">Fig.06 — Elevation B / Section</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 02 -->
+<section class="section project proj-color-2" id="proj-02">
+  <div class="wrap">
+    <div class="p-head"><div class="stamp" style="background:var(--blue); color:#fff;">02</div><div><h2 class="h2 disp" style="margin-bottom:4px;">ร้านขายวัสดุก่อสร้าง</h2></div></div>
+    <div class="p-sub">โครงการ มหาชนะชัย — 2567 (2024)</div>
+    <div class="p-meta">
+      <span class="pill">📍 ต.ฟ้าหยาด อ.มหาชนะชัย จ.ยโสธร</span>
+      <span class="pill">📐 9,300 ตร.ม.</span>
+      <span class="pill">📅 2567</span>
+    </div>
+    <div class="p-scope">
+      <span class="pill">ออกแบบโครงสร้าง/สถาปัตยกรรม</span>
+      <span class="pill">เขียนแบบขออนุญาตก่อสร้าง</span>
+      <span class="pill">3D Rendering</span>
+      <span class="pill">พรีเซนต์ลูกค้า</span>
+    </div>
+    <div class="gallery">
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj2-masterlayout.jpg" alt="Master layout"><div class="cap">Fig.01 — Master Layout</div></div>
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj2-exterior1.jpg" alt="Exterior perspective"><div class="cap">Fig.02 — Exterior Perspective</div></div>
+      <div class="g-item polaroid tilt-3"><img src="assets/projects/proj2-exterior2.jpg" alt="Exterior perspective alt"><div class="cap">Fig.03 — Exterior — Alt. View</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 03 -->
+<section class="section project proj-color-3" id="proj-03">
+  <div class="wrap">
+    <div class="p-head"><div class="stamp" style="background:var(--yellow);">03</div><div><h2 class="h2 disp" style="margin-bottom:4px;">โชว์รูมขายรถยนต์ไฟฟ้า</h2></div></div>
+    <div class="p-sub">โครงการ Jaecoo / Neta — 2567 (2024)</div>
+    <div class="p-meta">
+      <span class="pill">📍 Omoda &amp; Jaecoo — เชียงใหม่</span>
+      <span class="pill">📍 Neta — เชียงราย</span>
+      <span class="pill">🚗 EV Showroom</span>
+    </div>
+    <div class="p-scope">
+      <span class="pill">เขียนแบบผังพื้น/รูปด้าน/รูปตัด</span>
+      <span class="pill">3D Rendering</span>
+      <span class="pill">พรีเซนต์ภายใน-ภายนอก</span>
+      <span class="pill">ประสานงานสเปควัสดุตกแต่ง</span>
+    </div>
+    <div class="gallery">
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj3-omoda-exterior.jpg" alt="Omoda Jaecoo exterior"><div class="cap">Fig.01 — Omoda &amp; Jaecoo, Chiang Mai</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj3-neta-exterior.jpg" alt="Neta exterior"><div class="cap">Fig.02 — Neta Showroom, Chiang Rai</div></div>
+      <div class="g-item polaroid tilt-4"><img src="assets/projects/proj3-neta-interior1.jpg" alt="Neta interior"><div class="cap">Fig.03 — Neta Interior</div></div>
+      <div class="g-item polaroid tilt-3"><img src="assets/projects/proj3-neta-interior2.jpg" alt="Neta interior lounge"><div class="cap">Fig.04 — Neta Lounge</div></div>
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj3-neta-interior3.jpg" alt="Neta interior detail"><div class="cap">Fig.05 — Neta Interior Detail</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj3-neta-interior4.jpg" alt="Neta car display"><div class="cap">Fig.06 — Car Display Room</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 04 -->
+<section class="section project proj-color-4" id="proj-04">
+  <div class="wrap">
+    <div class="p-head"><div class="stamp" style="background:var(--teal); color:#fff;">04</div><div><h2 class="h2 disp" style="margin-bottom:4px;">R.X. Manufacturing Co., Ltd.</h2></div></div>
+    <div class="p-sub">อาคารคลังเก็บวัสดุบรรจุภัณฑ์ — 2566 (2023)</div>
+    <div class="p-meta">
+      <span class="pill">📍 อ.บางเลน จ.นครปฐม</span>
+      <span class="pill">📐 2,000 ตร.ม.</span>
+      <span class="pill">📅 2566</span>
+    </div>
+    <div class="p-scope">
+      <span class="pill">เขียนแบบขออนุญาตก่อสร้าง</span>
+      <span class="pill">ควบคุมงานก่อสร้าง</span>
+      <span class="pill">3D Rendering</span>
+      <span class="pill">ประสานงานจัดซื้อวัสดุตกแต่ง</span>
+    </div>
+    <div class="gallery">
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj4-exterior.jpg" alt="RX exterior"><div class="cap">Fig.01 — Exterior</div></div>
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj4-floorplan.jpg" alt="Floor plan"><div class="cap">Fig.02 — Floor Plan</div></div>
+      <div class="g-item polaroid tilt-3"><img src="assets/projects/proj4-interior1.jpg" alt="Interior 1"><div class="cap">Fig.03 — Interior Perspective</div></div>
+      <div class="g-item polaroid tilt-4"><img src="assets/projects/proj4-interior2.jpg" alt="Interior 2"><div class="cap">Fig.04 — Interior Perspective</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj4-interior3.jpg" alt="Interior 3"><div class="cap">Fig.05 — Interior Perspective</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 05 -->
+<section class="section project proj-color-5" id="proj-05">
+  <div class="wrap">
+    <div class="p-head"><div class="stamp" style="background:var(--purple); color:#fff;">05</div><div><h2 class="h2 disp" style="margin-bottom:4px;">ศาลาพักผ่อน</h2></div></div>
+    <div class="p-sub">โครงการ บ้านไร่ชัยพัช — 2566 (2023)</div>
+    <div class="p-meta">
+      <span class="pill">🌳 Residential Pavilion</span>
+      <span class="pill">📅 2566</span>
+    </div>
+    <div class="p-scope">
+      <span class="pill">เขียนแบบขออนุญาตก่อสร้าง</span>
+      <span class="pill">ควบคุมงานก่อสร้าง</span>
+      <span class="pill">3D Rendering</span>
+      <span class="pill">พรีเซนต์ลูกค้า</span>
+    </div>
+    <div class="gallery">
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj5-pavilion1.jpg" alt="Pavilion"><div class="cap">Fig.01 — Pavilion Exterior</div></div>
+      <div class="g-item polaroid tilt-3"><img src="assets/projects/proj5-pavilion2.jpg" alt="Pavilion 2"><div class="cap">Fig.02 — Pavilion, Alt. View</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj5-restroom1.jpg" alt="Restroom exterior"><div class="cap">Fig.03 — Restroom Exterior</div></div>
+      <div class="g-item polaroid tilt-4"><img src="assets/projects/proj5-restroom2.jpg" alt="Restroom interior"><div class="cap">Fig.04 — Restroom Interior</div></div>
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj5-floorplan.jpg" alt="Floor plan"><div class="cap">Fig.05 — Floor Plan</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj5-elevation.jpg" alt="Elevation"><div class="cap">Fig.06 — Elevation</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 06 -->
+<section class="section project proj-color-6" id="proj-06">
+  <div class="wrap">
+    <div class="p-head"><div class="stamp" style="background:var(--pink); color:#fff;">06</div><div><h2 class="h2 disp" style="margin-bottom:4px;">งานรีโนเวทบ้านพักอาศัย</h2></div></div>
+    <div class="p-sub">โครงการ บ้านคลอง 13 — 2566 (2023)</div>
+    <div class="p-meta">
+      <span class="pill">🏠 Residential Renovation</span>
+      <span class="pill">📅 2566</span>
+    </div>
+    <div class="gallery">
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj6-exterior.jpg" alt="Klong 13 exterior"><div class="cap">Fig.01 — Exterior Render</div></div>
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj6-elevation1.jpg" alt="Elevation front"><div class="cap">Fig.02 — Elevation, Front</div></div>
+      <div class="g-item polaroid tilt-3"><img src="assets/projects/proj6-elevation2.jpg" alt="Elevation side"><div class="cap">Fig.03 — Elevation, Side</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 07 -->
+<section class="section project proj-color-7" id="proj-07">
+  <div class="wrap">
+    <div class="p-head"><div class="stamp" style="background:var(--coral); color:#fff;">07</div><div><h2 class="h2 disp" style="margin-bottom:4px;">บ้านพักอาศัย — Villa เขาใหญ่</h2></div></div>
+    <div class="p-sub">โครงการ Villa เขาใหญ่ — 2566 (2023)</div>
+    <div class="p-meta">
+      <span class="pill">🏡 Residential</span>
+      <span class="pill">📅 2566</span>
+    </div>
+    <div class="p-scope">
+      <span class="pill">เขียนแบบขออนุญาตก่อสร้าง</span>
+      <span class="pill">ควบคุมงานก่อสร้าง</span>
+      <span class="pill">3D Rendering</span>
+      <span class="pill">พรีเซนต์ลูกค้า</span>
+    </div>
+    <div class="gallery g2">
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj7-photo1.jpg" alt="Villa Khaoyai 1"><div class="cap">Fig.01 — Villa เขาใหญ่</div></div>
+      <div class="g-item polaroid tilt-3"><img src="assets/projects/proj7-photo2.jpg" alt="Villa Khaoyai 2"><div class="cap">Fig.02 — Villa เขาใหญ่, Alt. View</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 08 -->
+<section class="section project proj-color-8" id="proj-08">
+  <div class="wrap">
+    <div class="p-head"><div class="stamp" style="background:var(--blue); color:#fff;">08</div><div><h2 class="h2 disp" style="margin-bottom:4px;">Booth &amp; Graphic Design</h2></div></div>
+    <div class="p-sub">งานนิทรรศการ, Booth และ Poster Design — NSM Thailand</div>
+    <div class="p-meta">
+      <span class="pill">🖼️ Exhibition Booth</span>
+      <span class="pill">📰 Poster / Roll-up</span>
+      <span class="pill">🏢 Client — NSM Thailand</span>
+    </div>
+    <div class="p-scope">
+      <span class="pill">ออกแบบเขียนแบบสื่อสิ่งพิมพ์</span>
+      <span class="pill">พรีเซนต์นิทรรศการ 3 มิติ</span>
+      <span class="pill">ประสานงานฝ่ายติดตั้ง</span>
+      <span class="pill">ควบคุมงานติดตั้งตามมาตรฐาน</span>
+    </div>
+    <div class="gallery">
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj8-exhibit-intro.jpg" alt="Exhibition intro"><div class="cap">Fig.01 — 3 ทศวรรษ น้ำพระทัยฯ</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj8-exhibit-decade1.jpg" alt="Decade 1"><div class="cap">Fig.02 — ทศวรรษที่ 1</div></div>
+      <div class="g-item polaroid tilt-3"><img src="assets/projects/proj8-exhibit-decade2.jpg" alt="Decade 2"><div class="cap">Fig.03 — ทศวรรษที่ 2</div></div>
+      <div class="g-item polaroid tilt-4"><img src="assets/projects/proj8-exhibit-decade3.jpg" alt="Decade 3"><div class="cap">Fig.04 — ทศวรรษที่ 3</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj8-acara-render.jpg" alt="ACARA booth render"><div class="cap">Fig.05 — ACARA Booth</div></div>
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj8-acara-photo1.jpg" alt="ACARA photo"><div class="cap">Fig.06 — ACARA, On-site</div></div>
+      <div class="g-item polaroid tilt-3"><img src="assets/projects/proj8-hybrid-poster.jpg" alt="Hybrid tech poster"><div class="cap">Fig.07 — เทคโนโลยีไฮบริด</div></div>
+      <div class="g-item polaroid tilt-4"><img src="assets/projects/proj8-poster1.jpg" alt="Poster 1"><div class="cap">Fig.08 — Poster Design</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj8-poster2.jpg" alt="Poster 2"><div class="cap">Fig.09 — Poster Design</div></div>
+      <div class="g-item polaroid tilt-1"><img src="assets/projects/proj8-poster3.jpg" alt="Poster 3"><div class="cap">Fig.10 — Poster Design</div></div>
+      <div class="g-item polaroid tilt-3"><img src="assets/projects/proj8-poster4.jpg" alt="Poster 4"><div class="cap">Fig.11 — Poster Design</div></div>
+      <div class="g-item polaroid tilt-2"><img src="assets/projects/proj8-poster5.jpg" alt="Poster 5"><div class="cap">Fig.12 — Poster Design</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="background:transparent; border-color:var(--cream); color:var(--cream);">let's talk</div>
+    <h2 class="h2 disp">Thank <span class="hl">You!</span> 🎉</h2>
+    <p style="max-width:480px; margin:0 auto 10px auto; opacity:.85;">สนใจร่วมงานหรืออยากคุยเรื่องโปรเจกต์ ทักมาได้เลยค่ะ</p>
+    <div class="contact-links mono">
+      <a href="tel:0659345442">📞 065-934-5442</a>
+      <a href="mailto:nunsupaporn1304@gmail.com">✉️ Email</a>
+      <a href="#">💬 LINE — nuns1995</a>
+    </div>
+    <div class="contact-foot">Supaporn Somnawat — Graphic Designer &amp; Architect · Portfolio 2025</div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <span class="lb-close">Close ✕</span>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  // active nav pill tracking
+  const navLinks = document.querySelectorAll('.nav-pill');
+  const sections = document.querySelectorAll('section[id]');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        navLinks.forEach(a=> a.classList.toggle('active', a.getAttribute('href') === '#'+id));
+      }
+    });
+  }, { rootMargin:'-40% 0px -50% 0px', threshold:0 });
+  sections.forEach(s=>observer.observe(s));
+
+  // lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.g-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      const img = item.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+  lightbox.addEventListener('click', ()=> lightbox.classList.remove('open'));
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') lightbox.classList.remove('open'); });
+</script>
+
+</body>
+</html>
